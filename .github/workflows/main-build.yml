@@ -24,7 +24,7 @@ concurrency:
 jobs:
   # When an OSS ci start, we trigger an EE one
   trigger-ee:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       # Targeting develop branch from develop
       - name: Trigger EE Workflow (develop push, no payload)
@@ -96,7 +96,7 @@ jobs:
     needs: [publish-develop-docker]
     if: "!failure() && !cancelled() && github.ref == 'refs/heads/develop'"
     continue-on-error: true
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - name: Download executable
         uses: actions/download-artifact@v8
@@ -124,7 +124,7 @@ jobs:
           channel: 'C09FF36GKE1'
 
   end:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     needs: [backend-tests, frontend-tests, publish-develop-docker, publish-develop-maven]
     if: "always() && github.repository == 'kestra-io/kestra'"
     steps:
