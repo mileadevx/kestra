@@ -95,7 +95,7 @@
     "@vue/test-utils": "^2.4.10",
     "@vueuse/core": "^14.3.0",
     "globals": "^17.6.0",
-    "happy-dom": "^20.9.0",
+    "happy-dom": "^21.0.4",
     "jsdom": "^29.1.1",
     "playwright": "^1.59.1",
     "sass": "^1.100.0",
