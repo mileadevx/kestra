@@ -10,7 +10,7 @@ concurrency:
 jobs:
   # When an OSS ci start, we trigger an EE one
   trigger-ee:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
     - name: Generate GitHub App token for kestra-ee dispatch
       id: ee-token
@@ -78,7 +78,7 @@ jobs:
   file-changes:
     if: ${{ github.event.pull_request.draft == false }}
     name: File changes detection
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 60
     outputs:
       ui: ${{ steps.changes.outputs.ui }}
