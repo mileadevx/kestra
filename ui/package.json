@@ -63,7 +63,7 @@
         "@vueuse/core": "^14.3.0",
         "@vueuse/router": "^14.3.0",
         "ansi-to-html": "^0.7.2",
-        "axios": "1.16.1",
+        "axios": "1.22.0",
         "bootstrap": "^5.3.8",
         "buffer": "^6.0.3",
         "change-case": "5.4.4",
@@ -140,7 +140,7 @@
         "lightningcss-linux-x64-gnu": "^1.32.0"
     },
     "overrides": {
-        "axios": "1.16.1",
+        "axios": "1.22.0",
         "@popperjs/core": "npm:@sxzz/popperjs-es@^2.11.7",
         "@codecov/vite-plugin": {
             "vite": "$vite"
