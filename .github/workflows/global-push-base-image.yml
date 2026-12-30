@@ -22,7 +22,7 @@ on:
 jobs:
   build-and-push:
     name: Build and Push kestra-base (${{ matrix.variant.cache-tag }})
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     strategy:
       matrix:
         variant:

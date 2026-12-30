@@ -8,7 +8,7 @@ jobs:
   publish:
     name: Pull Request - Delete Docker
     if: github.repository == 'kestra-io/kestra' # prevent running on forks
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - uses: dataaxiom/ghcr-cleanup-action@v1
         with:

@@ -17,7 +17,7 @@ env:
 jobs:
   release:
     name: Release Kestra
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     if: github.ref == 'refs/heads/develop'
     steps:
       # Checks

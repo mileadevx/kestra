@@ -68,7 +68,7 @@ jobs:
     needs: [build-artifacts]
     if: startsWith(github.ref, 'refs/tags/v') && !contains(github.ref, '-rc')
     continue-on-error: true
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Download executable
         uses: actions/download-artifact@v8

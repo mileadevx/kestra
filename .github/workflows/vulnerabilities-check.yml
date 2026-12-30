@@ -14,7 +14,7 @@ permissions:
 jobs:
   dependency-check:
     name: Dependency Check
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     steps:
       # Checkout
       - uses: actions/checkout@v6
@@ -52,7 +52,7 @@ jobs:
 
   develop-image-check:
     name: Image Check (develop)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       security-events: write
@@ -90,7 +90,7 @@ jobs:
 
   latest-image-check:
     name: Image Check (latest)
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ${{ vars.CI_LINUX_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
       security-events: write
